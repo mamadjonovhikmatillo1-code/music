@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music</title>
+  <meta name="description"
+    content="Audio fayllar yuklash, pleylistlar yaratish, treklarni boshqarish va jonli ijroni nazorat qilish studiyasi." />
+  <meta property="og:title" content="SONORA — Music Playlist Manager" />
+  <meta property="og:description"
+    content="Audio fayllar yuklash, pleylistlar yaratish, treklarni boshqarish va jonli ijroni nazorat qilish studiyasi." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" href="images (3).jpg">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+
+<body id="top">
+  <audio id="audio-el"></audio>
+  <input id="file-input" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" multiple hidden />
+
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <a href="#top" class="brand">SONORA</a>
+      <nav class="top-nav" aria-label="Asosiy navigatsiya">
+        <a href="#menejer">Pleylistlar</a>
+        <a href="#musiqa-haqida">Musiqa haqida</a>
+        <a href="#janrlar">Janrlar</a>
+        <a href="#tovush-ilmi">Tovush ilmi</a>
+      </nav>
+      <button type="button" id="top-upload-btn" class="btn-primary">Audio yuklash</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <p class="kicker">Audio Studiya va Musiqa Ensiklopediyasi <span aria-hidden="true">·</span> Oflayn kutubxona
+            </p>
+            <h1>Tovush, ritm va xotiralar — yagona pleylistda.</h1>
+            <p class="hero-lead">O'zingizning sevimli audio fayllaringizni yuklang, kayfiyatingizga mos pleylistlar
+              yarating, real vaqtdagi chastota to'lqinlarini kuzating va musiqa olami haqida qiziqarli bilimlarni kashf
+              eting.</p>
+            <div class="hero-actions">
+              <a href="#menejer" class="btn-primary">Pleylist menejeriga o'tish</a>
+              <a href="#musiqa-haqida" class="btn-secondary">Musiqa haqida o'qish</a>
+            </div>
+          </div>
+
+          <div class="hero-card reveal">
+            <div class="hero-card-head">
+              <div>
+                <p class="muted-xs">Tanlangan plastinka</p>
+                <p id="hero-title" class="hero-track-name">Midnight Ribbed Glass</p>
+              </div>
+              <button type="button" id="hero-play-btn" class="circle-play"
+                aria-label="Namuna trekni ijro etish">&#9654;</button>
+            </div>
+            <div class="hero-disc-wrap">
+              <div id="hero-vinyl" class="hero-vinyl">
+                <img id="hero-cover" src="images/cover_midnight_ambient_1797267897526.jpg" alt="Plastinka muqovasi"
+                  referrerpolicy="no-referrer" />
+                <span class="vinyl-hole"></span>
+              </div>
+            </div>
+            <div class="hero-card-foot tabular">
+              <span id="hero-artist">Kaito &amp; Sora</span>
+              <span id="hero-format">WAV · 44.1 kHz</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-strip reveal">
+          <div><strong class="tabular">44.1 kHz</strong><span>Studiya namuna chastotasi</span></div>
+          <div><strong class="tabular">24-bit</strong><span>Toza dinamik tovush diapazoni</span></div>
+          <div><strong class="tabular">5 format</strong><span>MP3, WAV, FLAC, OGG va M4A</span></div>
+          <div><strong class="tabular">IndexedDB</strong><span>Brauzerda doimiy saqlash</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menejer" class="section-studio">
+      <div class="container">
+        <div class="studio-header reveal">
+          <div>
+            <p class="kicker">Interaktiv studiya <span aria-hidden="true">·</span> Jonli boshqaruv</p>
+            <h2>Musiqa va Pleylist Menejeri</h2>
+          </div>
+          <button type="button" id="mobile-menu-btn" class="btn-secondary mobile-only">Pleylistlar</button>
+        </div>
+
+        <div class="studio-frame reveal">
+          <aside id="sidebar" class="sidebar">
+            <div class="sidebar-top">
+              <span class="sidebar-label">Kutubxona paneli</span>
+              <button type="button" id="sidebar-close-btn" class="icon-btn mobile-only"
+                aria-label="Menyuni yopish">&times;</button>
+            </div>
+
+            <div class="nav-group">
+              <p class="group-title">Kutubxona</p>
+              <button type="button" class="side-btn active" data-view="all"><span>Barcha treklar</span><span
+                  id="cnt-all" class="tabular">0</span></button>
+              <button type="button" class="side-btn" data-view="liked"><span>Sevimlilar</span><span id="cnt-liked"
+                  class="tabular">0</span></button>
+              <button type="button" class="side-btn" data-view="uploads"><span>Yuklanganlar</span><span id="cnt-uploads"
+                  class="tabular">0</span></button>
+            </div>
+
+            <div class="playlist-head">
+              <p class="group-title">Pleylistlar</p>
+              <button type="button" id="new-playlist-btn" class="text-accent-btn">+ Yangi</button>
+            </div>
+            <div id="playlist-nav" class="playlist-nav"></div>
+
+            <div class="sidebar-foot">
+              <button type="button" id="side-upload-btn" class="btn-primary full-width">Audio fayl yuklash</button>
+            </div>
+          </aside>
+
+          <div class="studio-main">
+            <div class="stage">
+              <div class="stage-top">
+                <div class="stage-art">
+                  <div id="stage-disc" class="stage-disc" aria-hidden="true"><span></span></div>
+                  <img id="stage-cover" src="images/cover_midnight_ambient_1797267897526.jpg" alt="Pleylist muqovasi"
+                    referrerpolicy="no-referrer" />
+                </div>
+                <div class="stage-info">
+                  <p id="stage-meta" class="muted-xs tabular">Audio Studiya · 0 trek · 00:00</p>
+                  <h3 id="stage-title">Barcha treklar</h3>
+                  <p id="stage-desc" class="stage-desc">Audio fayllarni yuklang, pleylistlar tuzing va studiya pultidan
+                    ijroni boshqaring.</p>
+                  <div class="stage-actions">
+                    <button type="button" id="play-all-btn" class="btn-primary">Ijro etish</button>
+                    <button type="button" id="shuffle-play-btn" class="btn-secondary">Aralashtirib</button>
+                    <button type="button" id="stage-upload-btn" class="btn-ghost">Fayl qo'shish</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-controls">
+                <input id="track-search" type="search" placeholder="Trek, ijrochi yoki albom qidirish..."
+                  aria-label="Treklarni qidirish" class="input-field" />
+                <select id="track-sort" aria-label="Saralash" class="input-field sort-select">
+                  <option value="added">Tartib: Oxirgi qo'shilgan</option>
+                  <option value="title">Nomi: A dan Z gacha</option>
+                  <option value="duration">Davomiyligi bo'yicha</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="track-list" class="track-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="musiqa-haqida" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Musiqa olami <span aria-hidden="true">·</span> Nazariya va tarix</p>
+          <h2>Tovush san'ati ortidagi ilm va tarixiy bosqichlar</h2>
+        </div>
+
+        <div class="pillar-grid reveal">
+          <div class="pillar-tabs" id="pillar-tabs">
+            <button type="button" class="pillar-tab active" data-pillar="tarix"><span
+                class="tabular">01</span><span>Vinildan Raqamli Tovushga</span></button>
+            <button type="button" class="pillar-tab" data-pillar="ritm"><span class="tabular">02</span><span>Ritm, Temp
+                va Puls</span></button>
+            <button type="button" class="pillar-tab" data-pillar="garmoniya"><span
+                class="tabular">03</span><span>Garmoniya va Tonal Rang</span></button>
+            <button type="button" class="pillar-tab" data-pillar="psixo"><span
+                class="tabular">04</span><span>Psixoakustika va Miya</span></button>
+          </div>
+          <div class="pillar-panel active" data-panel="tarix">
+            <p class="muted-xs">Musiqa evolyutsiyasi · 1877 – 2026</p>
+            <h3>Qanday qilib mexanik igna raqamli to'lqinga aylandi</h3>
+            <p>1877-yilda fonograf silindrlaridan boshlangan ovoz yozish san'ati XX asrda magnit lentalar va vinil
+              plastinkalar orqali iliq analog davrni yaratdi. Bugungi 24-bit / 96 kHz raqamli formatlar esa eng nozik
+              akustik nafasni ham yo'qotmasdan saqlaydi.</p>
+            <div class="pillar-stats tabular">
+              <div><strong>1877</strong><span>Ilk ovoz yozish yili</span></div>
+              <div><strong>33⅓ RPM</strong><span>Klassik vinil tezligi</span></div>
+              <div><strong>96 kHz</strong><span>Zamonaviy studiya namunasi</span></div>
+            </div>
+          </div>
+          <div class="pillar-panel" data-panel="ritm">
+            <p class="muted-xs">Vaqt tuzilishi · 60 – 160 BPM</p>
+            <h3>Inson yurak urishi bilan hamohang musiqiy temp</h3>
+            <p>Musiqadagi temp (BPM) tinglovchining diqqati va kayfiyatini bevosita boshqaradi. 60–80 BPM dam olish va
+              chuqur fokusga yordam bersa, 120–135 BPM energiya va harakat uyg'otadi.</p>
+            <div class="pillar-stats tabular">
+              <div><strong>70 BPM</strong><span>Tungi ambient va fokus</span></div>
+              <div><strong>122 BPM</strong><span>Elektronika va house pulsi</span></div>
+              <div><strong>4/4</strong><span>Eng keng tarqalgan o'lchov</span></div>
+            </div>
+          </div>
+          <div class="pillar-panel" data-panel="garmoniya">
+            <p class="muted-xs">Akustik nazariya · 12 yarim ton</p>
+            <h3>Nima uchun ma'lum akkordlar quvonch yoki sog'inch uyg'otadi</h3>
+            <p>Tovush chastotalarining oddiy matematik nisbatlari (2:1 oktava yoki 3:2 kvinta) quloqqa tabiiy
+              eshitiladi. Major va minor ladlari esa birgina nota o'zgarishi bilan ohangni o'zgartiradi.</p>
+            <div class="pillar-stats tabular">
+              <div><strong>440 Hz</strong><span>Xalqaro Lya (A4) tayanchi</span></div>
+              <div><strong>12</strong><span>Temperatsiyalangan yarim ton</span></div>
+              <div><strong>20–20k Hz</strong><span>Inson eshitish diapazoni</span></div>
+            </div>
+          </div>
+          <div class="pillar-panel" data-panel="psixo">
+            <p class="muted-xs">Neyrologiya · Tovush ta'siri</p>
+            <h3>Musiqa xotira va konsentratsiyani qanday kuchaytiradi</h3>
+            <p>Sevimli musiqa tinglanganda miyada dofamin ajralishi tezlashadi va bir vaqtning o'zida eshitish, harakat
+              hamda xotira markazlari faollashadi.</p>
+            <div class="pillar-stats tabular">
+              <div><strong>+25%</strong><span>Ritmik diqqat davomiyligi</span></div>
+              <div><strong>4–8 Hz</strong><span>Teta to'lqinlar va meditatsiya</span></div>
+              <div><strong>14 dB</strong><span>Qulay dinamik farq</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="janrlar" class="section">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <p class="kicker">Musiqa yo'nalishlari <span aria-hidden="true">·</span> 4 asosiy uslub</p>
+            <h2>Har bir kayfiyat uchun musiqiy janrlar</h2>
+          </div>
+          <p class="section-note">Quyidagi kartalar orqali har bir yo'nalishning xususiyatlari bilan tanishing va mos
+            namunaviy trekni darhol tinglang.</p>
+        </div>
+
+        <div class="genre-grid reveal">
+          <article class="genre-card">
+            <img src="images/cover_midnight_ambient_1797267897526.jpg" alt="Ambient va Lo-Fi"
+              referrerpolicy="no-referrer" />
+            <div class="genre-body">
+              <p class="muted-xs tabular">65–85 BPM · Kechki fokus</p>
+              <h3>Ambient &amp; Lo-Fi</h3>
+              <p>Iliq sintezator qatlamlari, yumshoq lenta shovqini va sokin pianino akkordlari uzoq ishlash hamda
+                o'qish jarayonini yengillashtiradi.</p>
+              <button type="button" class="btn-secondary full-width" data-demo="demo-1">Namuna ijro etish</button>
+            </div>
+          </article>
+          <article class="genre-card">
+            <img src="images/cover_analog_pulse_1797267897774.jpg" alt="Analog Synth Pulse"
+              referrerpolicy="no-referrer" />
+            <div class="genre-body">
+              <p class="muted-xs tabular">115–128 BPM · Ritmik energiya</p>
+              <h3>Analog Synth Pulse</h3>
+              <p>Modulyar osillyatorlar va aniq arpedjio ketma-ketliklari zamonaviy elektron musiqaning yuragini tashkil
+                qiladi.</p>
+              <button type="button" class="btn-secondary full-width" data-demo="demo-2">Namuna ijro etish</button>
+            </div>
+          </article>
+          <article class="genre-card">
+            <img src="images/cover_desert_groove_1797267894965.jpg" alt="Desert Groove" referrerpolicy="no-referrer" />
+            <div class="genre-body">
+              <p class="muted-xs tabular">90–108 BPM · Organik akustika</p>
+              <h3>Desert Groove &amp; Folk</h3>
+              <p>Tabiiy torli cholg'ular va perkussiyaning keng fazoviy aks-sadosi bilan uyg'unlashgan chuqur atmosfera.
+              </p>
+              <button type="button" class="btn-secondary full-width" data-demo="demo-3">Namuna ijro etish</button>
+            </div>
+          </article>
+          <article class="genre-card">
+            <img src="images/cover_studio_sessions_1797267897292.jpg" alt="Studio Mastering"
+              referrerpolicy="no-referrer" />
+            <div class="genre-body">
+              <p class="muted-xs tabular">80–118 BPM · Jonli dinamika</p>
+              <h3>Studio Mastering &amp; Jazz</h3>
+              <p>Analog pultlar orqali yozilgan tabiiy dinamika — har bir zarba va nafas kompressiyasiz, sof studiya
+                holatida.</p>
+              <button type="button" class="btn-secondary full-width" data-demo="demo-4">Namuna ijro etish</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tovush-ilmi" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Texnik qo'llanma <span aria-hidden="true">·</span> Audio muhandislik</p>
+          <h2>Audio formatlar va tovush sifati taqqoslovi</h2>
+        </div>
+
+        <div class="science-grid reveal">
+          <div class="science-card">
+            <h3>Namuna chastotasi (kHz)</h3>
+            <p>Sekundiga nechta tovush o'lchovi olinishini bildiradi. 44.1 kHz inson eshitadigan barcha chastotalarni
+              to'liq qamrab oladi.</p>
+          </div>
+          <div class="science-card">
+            <h3>Bit chuqurligi (16 / 24-bit)</h3>
+            <p>Eng sokin shivirdan eng baland zarbagacha bo'lgan dinamik kenglikni belgilaydi. 24-bit 144 dB gacha
+              aniqlik beradi.</p>
+          </div>
+          <div class="science-card">
+            <h3>Akustik balans</h3>
+            <p>Yaxshi mastering qilingan trekda bass, o'rta vokal va yuqori chastotalar bir-birini to'sib qo'ymaydi.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="format-table">
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Siqish turi</th>
+                <th>Bitreyt</th>
+                <th>1 daqiqa hajmi</th>
+                <th>Tavsiya etilgan maqsad</th>
+              </tr>
+            </thead>
+            <tbody class="tabular">
+              <tr>
+                <td>WAV / PCM</td>
+                <td>Siqilmagan (Lossless)</td>
+                <td class="accent-cell">1 411 kbps</td>
+                <td>~10.1 MB</td>
+                <td>Studiya mastering va arxivlash</td>
+              </tr>
+              <tr>
+                <td>FLAC</td>
+                <td>Yo'qotishsiz siqilgan</td>
+                <td class="accent-cell">850–1 100 kbps</td>
+                <td>~6.5 MB</td>
+                <td>Hi-Fi tinglash va shaxsiy kutubxona</td>
+              </tr>
+              <tr>
+                <td>MP3</td>
+                <td>Yo'qotishli (Lossy)</td>
+                <td class="accent-cell">320 kbps</td>
+                <td>~2.4 MB</td>
+                <td>Kundalik pleylistlar va tezkor yuklash</td>
+              </tr>
+              <tr>
+                <td>AAC / M4A</td>
+                <td>Zamonaviy siqish</td>
+                <td class="accent-cell">256 kbps</td>
+                <td>~1.9 MB</td>
+                <td>Mobil qurilmalar va striming</td>
+              </tr>
+              <tr>
+                <td>OGG Vorbis</td>
+                <td>Ochiq kodli format</td>
+                <td class="accent-cell">192–320 kbps</td>
+                <td>~1.8 MB</td>
+                <td>Veb brauzerlar va interaktiv audio</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="brand">SONORA</a>
+        <p class="muted-xs">Mahalliy audio pleylist menejeri <span aria-hidden="true">·</span> Web Audio API &amp;
+          IndexedDB studiyasi</p>
+      </div>
+      <div class="footer-links">
+        <a href="#menejer">Pleylistlar</a>
+        <a href="#musiqa-haqida">Musiqa haqida</a>
+        <a href="#janrlar">Janrlar</a>
+        <a href="#tovush-ilmi">Tovush ilmi</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="player-dock">
+    <div class="dock-inner">
+      <div class="dock-track">
+        <div class="dock-disc-wrap">
+          <img id="dock-cover" src="images/cover_midnight_ambient_1797267897526.jpg" alt="Ijro muqovasi"
+            referrerpolicy="no-referrer" />
+          <span class="dock-hole"></span>
+        </div>
+        <div class="dock-meta">
+          <p id="dock-title">Midnight Ribbed Glass</p>
+          <span id="dock-artist">Kaito &amp; Sora</span>
+        </div>
+        <button type="button" id="dock-like-btn" class="icon-btn" aria-label="Sevimli">&#9825;</button>
+      </div>
+
+      <div class="dock-center">
+        <div class="dock-buttons">
+          <button type="button" id="shuffle-btn" class="ctrl-btn" aria-label="Aralashtirish">&#8646;</button>
+          <button type="button" id="prev-btn" class="ctrl-btn" aria-label="Oldingi">&#9198;</button>
+          <button type="button" id="play-btn" class="play-btn" aria-label="Ijro">&#9654;</button>
+          <button type="button" id="next-btn" class="ctrl-btn" aria-label="Keyingi">&#9197;</button>
+          <button type="button" id="repeat-btn" class="ctrl-btn" aria-label="Takrorlash">&#8635;</button>
+        </div>
+        <div class="dock-progress">
+          <span id="time-cur" class="tabular">00:00</span>
+          <input id="seek-bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Ijro vaqti" />
+          <span id="time-dur" class="tabular">00:18</span>
+        </div>
+      </div>
+
+      <div class="dock-right">
+        <canvas id="viz-canvas" class="viz-canvas" aria-hidden="true"></canvas>
+        <button type="button" id="rate-btn" class="pill-btn tabular">1x</button>
+        <button type="button" id="mute-btn" class="ctrl-btn" aria-label="Ovoz">&#128266;</button>
+        <input id="vol-bar" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Ovoz balandligi"
+          class="vol-bar" />
+        <button type="button" id="queue-btn" class="pill-btn">Navbat</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="backdrop" hidden></div>
+
+  <form id="playlist-modal" class="modal" hidden>
+    <div class="modal-head">
+      <h3 id="pl-modal-title">Yangi pleylist yaratish</h3>
+      <button type="button" class="icon-btn" data-close-modal>&times;</button>
+    </div>
+    <label class="field-label">Pleylist nomi<input id="pl-name-input" type="text" required
+        placeholder="Masalan: Kechki elektronika" class="input-field" /></label>
+    <label class="field-label">Tavsif<input id="pl-desc-input" type="text" placeholder="Qisqacha izoh..."
+        class="input-field" /></label>
+    <p class="field-label">Muqova tanlash</p>
+    <div id="pl-cover-grid" class="cover-grid"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" data-close-modal>Bekor qilish</button>
+      <button type="submit" class="btn-primary">Saqlash</button>
+    </div>
+  </form>
+
+  <form id="track-modal" class="modal" hidden>
+    <div class="modal-head">
+      <h3>Trek ma'lumotlarini tahrirlash</h3>
+      <button type="button" class="icon-btn" data-close-modal>&times;</button>
+    </div>
+    <label class="field-label">Nomi<input id="tr-title-input" type="text" required class="input-field" /></label>
+    <label class="field-label">Ijrochi<input id="tr-artist-input" type="text" class="input-field" /></label>
+    <label class="field-label">Albom<input id="tr-album-input" type="text" class="input-field" /></label>
+    <p class="field-label">Muqova</p>
+    <div id="tr-cover-grid" class="cover-grid"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" data-close-modal>Bekor qilish</button>
+      <button type="submit" class="btn-primary">Saqlash</button>
+    </div>
+  </form>
+
+  <aside id="queue-drawer" class="queue-drawer" aria-hidden="true">
+    <div class="modal-head">
+      <div>
+        <h3>Ijro navbati</h3>
+        <p id="queue-count" class="muted-xs tabular">0 trek</p>
+      </div>
+      <button type="button" id="queue-close-btn" class="icon-btn">&times;</button>
+    </div>
+    <div id="queue-list" class="queue-list"></div>
+  </aside>
+
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <div class="drop-box">
+      <p>Audio fayllarni shu yerga tashlang</p>
+      <span>MP3, WAV, OGG, M4A yoki FLAC</span>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
